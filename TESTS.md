@@ -30,6 +30,10 @@ Unit and component tests run via Vitest (`npm test`, configured in `vitest.confi
 - `src/lib/reports/__tests__/reports.test.ts` (`npm test` — 2 tests):
   1. Verifies `POST /api/reports` creates PII-free `PublicReport` JSON and `/r/[id]` `generateMetadata` emits `twitter: { card: "summary_large_image" }` and savings title.
   2. Verifies `POST /api/leads` stores lead PII separately from `reports`, triggers email delivery with `/r/[id]`, and enforces rate limiting (`429`).
+- `src/lib/pricing-refresh/__tests__/refresh-prices.test.ts` (`npm test` — 3 tests):
+  1. Parses provider URLs from fixture `PRICING_SOURCES.md` without inventing missing sections.
+  2. Strips HTML, validates extracted JSON with Zod, and flags hallucinated prices absent from fetched page text.
+  3. Flags `>50%` price changes and models missing from fetched pages, and renders the diff table.
 
 ## UI & Accessibility Checks
 - `src/components/__tests__/workload-ui.test.tsx` (`npm test` — 2 tests):
