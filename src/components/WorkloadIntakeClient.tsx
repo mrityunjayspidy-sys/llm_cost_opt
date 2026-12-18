@@ -1,7 +1,11 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { MODEL_CATALOG } from "@/data/models";
+import {
+  MODEL_CATALOG,
+  UNVERIFIED_MODELS,
+  type ExcludedCatalogModel,
+} from "@/data/models";
 import {
   optimizeWorkload,
   ProviderSchema,
@@ -158,10 +162,12 @@ function FieldBadge({ source }: { source?: FieldSource }) {
 
 interface WorkloadIntakeClientProps {
   catalog?: readonly ModelPricing[];
+  excludedModels?: readonly ExcludedCatalogModel[];
 }
 
 export function WorkloadIntakeClient({
   catalog = MODEL_CATALOG,
+  excludedModels = catalog === MODEL_CATALOG ? UNVERIFIED_MODELS : [],
 }: WorkloadIntakeClientProps) {
   const draft = useSyncExternalStore(
     subscribeDraft,
@@ -422,13 +428,30 @@ export function WorkloadIntakeClient({
           </button>
         </div>
 
-        {catalog.length === 0 ? (
+        {catalog.length === 0 || excludedModels.length > 0 ? (
           <div
             role="note"
             className="mt-4 rounded-lg border border-zinc-300 bg-zinc-100 p-3 text-xs text-zinc-800"
           >
-            Verified pricing catalog (<code>src/data/models.ts</code>) is
-            currently unpopulated pending official pricing-page verification.
+            <p className="font-semibold">
+              {catalog.length === 0
+                ? "Verified pricing catalog (src/data/models.ts) currently has 0 verified models."
+                : `${excludedModels.length} model(s) marked UNVERIFIED are excluded from recommendations:`}
+            </p>
+            {excludedModels.length > 0 ? (
+              <p className="mt-1 text-zinc-700">
+                Excluded UNVERIFIED slots ({excludedModels.length}):{" "}
+                {excludedModels
+                  .slice(0, 6)
+                  .map((item) => item.raw.modelId)
+                  .join(", ")}
+                {excludedModels.length > 6
+                  ? `, and ${excludedModels.length - 6} more`
+                  : ""}
+                . See <code>TODO_VERIFY.md</code> and{" "}
+                <code>PRICING_SOURCES.md</code>.
+              </p>
+            ) : null}
           </div>
         ) : null}
 

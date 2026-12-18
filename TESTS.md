@@ -3,6 +3,11 @@
 ## Test Strategy
 Unit and component tests run via Vitest (`npm test`, configured in `vitest.config.mts`). Deterministic engine tests pass synthetic `ModelPricing` fixtures into pure functions in `src/lib/engine` so pricing math is verified independently of external APIs or catalog updates.
 
+## Catalog & Tier Verification Tests (Component 2)
+- `src/data/__tests__/catalog.test.ts` (`npm test` — 2 tests):
+  1. Verifies all 18 provider×tier slots in `RAW_MODEL_CATALOG` / `MODEL_TIER_PLACEMENTS` are marked `UNVERIFIED` and excluded from `MODEL_CATALOG`.
+  2. Verifies `partitionCatalog` admits entries with verified prices and verified tiers, omits `"UNVERIFIED"` optional cache/batch fields, and excludes entries with unverified prices or missing tier placements.
+
 ## Deterministic Engine Tests
 - Test file: `src/lib/engine/__tests__/engine.test.ts`
 - Run command: `npm test` (or `npx vitest run src/lib/engine/__tests__/engine.test.ts`)
