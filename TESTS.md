@@ -27,7 +27,13 @@ Unit and component tests run via Vitest (`npm test`, configured in `vitest.confi
 - Smoke test in `src/app/__tests__/smoke.test.tsx` (`zod` + home page render).
 
 ## API & Abuse Protection Tests
+- `src/lib/reports/__tests__/reports.test.ts` (`npm test` — 2 tests):
+  1. Verifies `POST /api/reports` creates PII-free `PublicReport` JSON and `/r/[id]` `generateMetadata` emits `twitter: { card: "summary_large_image" }` and savings title.
+  2. Verifies `POST /api/leads` stores lead PII separately from `reports`, triggers email delivery with `/r/[id]`, and enforces rate limiting (`429`).
 
 ## UI & Accessibility Checks
+- `src/components/__tests__/workload-ui.test.tsx` (`npm test` — 2 tests):
+  1. Verifies accessible form labels, `localStorage` persistence across remount, deterministic calculation, Recharts lever chart + screen-reader table, Meterline CTA (`> $1,000/mo`), and lead capture form.
+  2. Verifies honest `< $50/mo` already-efficient notice and `"Tell me when model prices drop"` signup heading.
 
 ## Lighthouse Mobile Results
