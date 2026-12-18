@@ -15,7 +15,16 @@ Unit and component tests run via Vitest (`npm test`, configured in `vitest.confi
   6. `(f)` Honest `< $50/mo` (`"already_efficient"`) and `> $1,000/mo` (`"high_savings"`) classifications without inventing savings.
 
 ## Intake & Zod Validation Tests
-- Smoke test in `src/app/__tests__/smoke.test.tsx` (`zod` + starter page render). Intake tests to be added with `src/lib/intake`.
+- Test file: `src/lib/intake/__tests__/intake.test.ts`
+- Run command: `npm test` (or `npx vitest run src/lib/intake/__tests__/intake.test.ts`)
+- Covered cases (6 tests):
+  1. Malformed JSON from LLM returns `{ fallback: true }` cleanly.
+  2. Out-of-range values (0 tokens, share > 1) fail Zod validation and return `{ fallback: true }`.
+  3. Model lookup against `src/data/models.ts` flags unknown models (`modelStatus: "unknown"`) while preserving `stated` vs `inferred` provenance.
+  4. Rejects input > 1,500 characters (`400`, `{ fallback: true }`).
+  5. Enforces daily spend cap (`{ fallback: true, reason }`) and per-IP rate limit (`429`, `{ fallback: true }`).
+  6. Enforces timeout abort (`{ fallback: true }`) and verifies stripped JSON schema compatibility.
+- Smoke test in `src/app/__tests__/smoke.test.tsx` (`zod` + home page render).
 
 ## API & Abuse Protection Tests
 
