@@ -2,4 +2,6 @@
 
 Items marked `UNVERIFIED` in the codebase or documentation must be listed here with what needs verification before release.
 
-- _None yet (catalog pricing and tier docs will be fetched in the next step)._
+- **Provider model catalog & pricing (`src/data/models.ts`, `PRICING_SOURCES.md`)**: Open official pricing pages in Chrome (`openai`, `anthropic`, `google`, `mistral`, `deepseek`, `groq`/`together`) to populate flagship, mid-tier, and smallest models with exact `modelId`, `inputPer1M`, `outputPer1M`, `cacheWritePer1M`, `cacheReadPer1M`, `batchDiscount`, `sourceUrl`, and `checkedOn`.
+- **Quality tier placements (`MODEL_TIERS.md`)**: Verify each model's tier placement against public benchmarks/leaderboards/provider docs.
+- **Per-provider batch + prompt-cache stacking (`src/lib/engine/policies.ts` `BATCH_CACHE_STACKING_BY_PROVIDER`)**: Currently marked `UNVERIFIED` and defaulted conservatively to `stacks: false` for all providers (`openai`, `anthropic`, `google`, `mistral`, `deepseek`, `groq`, `together`). Verify each provider's Batch API + Caching docs and cite doc URLs in `policies.ts`.
